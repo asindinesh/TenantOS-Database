@@ -29,8 +29,17 @@ const testTenantConnections = async () => {
 
         console.log("\nXYZ Solutions:");
         console.log(xyzInfo);
+        // Test invalid tenant
+try {
+    await getTenantDB("UNKNOWN");
+    console.log("Invalid tenant test: FAIL");
+} catch (error) {
+    console.log("Invalid tenant test: PASS");
+    console.log("Expected error:", error.message);
+}
 
-    } catch (error) {
+    } 
+    catch (error) {
         console.error("Test failed:", error.message);
     } finally {
         await require("mongoose").disconnect();
